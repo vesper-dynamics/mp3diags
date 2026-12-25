@@ -26,7 +26,7 @@ test: build
 
 # Build and launch MP3 Diags
 run *args: build
-    ./{{build_dir}}/MP3Diags-unstable {{args}}
+    ./{{build_dir}}/mp3diags {{args}}
 
 # Install binary to prefix (default: /usr/local)
 install prefix="/usr/local": build

@@ -45,7 +45,7 @@ Or directly with CMake + Ninja:
 cmake -S . -B build/release -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build/release
 ctest --test-dir build/release --output-on-failure
-./build/release/MP3Diags-unstable
+./build/release/mp3diags
 ```
 
 ## License
