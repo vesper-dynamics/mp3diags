@@ -718,44 +718,6 @@
           </widget>
          </item>
          <item>
-          <widget class="QToolButton" name="m_pTagEdtB">
-           <property name="minimumSize">
-            <size>
-             <width>40</width>
-             <height>40</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>40</width>
-             <height>40</height>
-            </size>
-           </property>
-           <property name="focusPolicy">
-            <enum>Qt::NoFocus</enum>
-           </property>
-           <property name="toolTip">
-            <string>Tag editor</string>
-           </property>
-           <property name="text">
-            <string>...</string>
-           </property>
-           <property name="icon">
-            <iconset resource="Mp3Diags.qrc">
-             <normaloff>:/images/tag_editor.svg</normaloff>:/images/tag_editor.svg</iconset>
-           </property>
-           <property name="iconSize">
-            <size>
-             <width>36</width>
-             <height>36</height>
-            </size>
-           </property>
-           <property name="autoRaise">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-         <item>
           <widget class="QToolButton" name="m_pNormalizeB">
            <property name="minimumSize">
             <size>
@@ -819,44 +781,6 @@
            <property name="icon">
             <iconset resource="Mp3Diags.qrc">
              <normaloff>:/images/edit-undo.svg</normaloff>:/images/edit-undo.svg</iconset>
-           </property>
-           <property name="iconSize">
-            <size>
-             <width>36</width>
-             <height>36</height>
-            </size>
-           </property>
-           <property name="autoRaise">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QToolButton" name="m_pRenameFilesB">
-           <property name="minimumSize">
-            <size>
-             <width>40</width>
-             <height>40</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>40</width>
-             <height>40</height>
-            </size>
-           </property>
-           <property name="focusPolicy">
-            <enum>Qt::NoFocus</enum>
-           </property>
-           <property name="toolTip">
-            <string>Rename files</string>
-           </property>
-           <property name="text">
-            <string>...</string>
-           </property>
-           <property name="icon">
-            <iconset resource="Mp3Diags.qrc">
-             <normaloff>:/images/file-rename.svg</normaloff>:/images/file-rename.svg</iconset>
            </property>
            <property name="iconSize">
             <size>

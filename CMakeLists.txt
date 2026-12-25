@@ -71,7 +71,8 @@ endif()
 
 
 # https://doc.qt.io/qt-6/cmake-qt5-and-qt6-compatibility.html
-find_package(Qt5 REQUIRED COMPONENTS Widgets LinguistTools Xml Network)
+find_package(Qt5 REQUIRED COMPONENTS Widgets Xml Network)
+find_package(Qt5LinguistTools QUIET)
 find_package(ZLIB REQUIRED)
 
 find_package(Boost REQUIRED COMPONENTS program_options serialization)
@@ -116,9 +117,6 @@ set(PROJECT_SOURCE_FILES
         src/About.ui
         src/AboutDlgImpl.cpp
         src/AboutDlgImpl.h
-        src/AlbumInfoDownloader.ui
-        src/AlbumInfoDownloaderDlgImpl.cpp
-        src/AlbumInfoDownloaderDlgImpl.h
         src/ApeStream.cpp
         src/ApeStream.h
         src/CbException.cpp
@@ -142,8 +140,6 @@ set(PROJECT_SOURCE_FILES
         src/DirFilter.ui
         src/DirFilterDlgImpl.cpp
         src/DirFilterDlgImpl.h
-        src/DiscogsDownloader.cpp
-        src/DiscogsDownloader.h
         src/DoubleList.cpp
         src/DoubleList.h
         src/DoubleListWdg.ui
@@ -155,9 +151,6 @@ set(PROJECT_SOURCE_FILES
         src/ExternalToolDlgImpl.h
         src/FileEnum.cpp
         src/FileEnum.h
-        src/FileRenamer.ui
-        src/FileRenamerDlgImpl.cpp
-        src/FileRenamerDlgImpl.h
         src/FilesModel.cpp
         src/FilesModel.h
         src/fstream_unicode.cpp
@@ -174,9 +167,6 @@ set(PROJECT_SOURCE_FILES
         src/Id3V240Stream.h
         src/Id3V2Stream.cpp
         src/Id3V2Stream.h
-        src/ImageInfoPanel.ui
-        src/ImageInfoPanelWdgImpl.cpp
-        src/ImageInfoPanelWdgImpl.h
         src/LogModel.cpp
         src/LogModel.h
         src/LyricsStream.cpp
@@ -195,8 +185,6 @@ set(PROJECT_SOURCE_FILES
         src/MpegStream.h
         src/MultiLineTvDelegate.cpp
         src/MultiLineTvDelegate.h
-        src/MusicBrainzDownloader.cpp
-        src/MusicBrainzDownloader.h
         src/NoteFilter.ui
         src/NoteFilterDlgImpl.cpp
         src/NoteFilterDlgImpl.h
@@ -209,9 +197,6 @@ set(PROJECT_SOURCE_FILES
         src/Palette.ui
         src/PaletteDlgImpl.cpp
         src/PaletteDlgImpl.h
-        src/Patterns.ui
-        src/RenamerPatternsDlgImpl.cpp
-        src/RenamerPatternsDlgImpl.h
         src/Scan.ui
         src/ScanDlgImpl.cpp
         src/ScanDlgImpl.h
@@ -223,23 +208,14 @@ set(PROJECT_SOURCE_FILES
         src/Sessions.ui
         src/SessionsDlgImpl.cpp
         src/SessionsDlgImpl.h
-        src/SongInfoParser.cpp
-        src/SongInfoParser.h
         src/StoredSettings.cpp
         src/StoredSettings.h
         src/StreamsModel.cpp
         src/StreamsModel.h
         src/StructuralTransformation.cpp
         src/StructuralTransformation.h
-        src/TagEditor.ui
-        src/TagEditorDlgImpl.cpp
-        src/TagEditorDlgImpl.h
-        src/TagEdtPatternsDlgImpl.cpp
-        src/TagEdtPatternsDlgImpl.h
         src/TagReadPanel.cpp
         src/TagReadPanel.h
-        src/TagWriter.cpp
-        src/TagWriter.h
         src/ThreadRunner.ui
         src/ThreadRunnerDlgImpl.cpp
         src/ThreadRunnerDlgImpl.h
@@ -274,7 +250,9 @@ set_source_files_properties(${TS_FILES} PROPERTIES OUTPUT_LOCATION "${qm_output_
 #qt5_create_translation(QM_FILES ${CMAKE_SOURCE_DIR} ${TS_FILES}) # !!! We don't want qt5_create_translation, which has a tendency to delete the .ts files due
 # to them "being generated from sources". Instead, we update them manually as needed, via lupdate-qt5 and treat them here as sources
 #qt5_add_translation(QM_FILES ${CMAKE_SOURCE_DIR} ${TS_FILES})
-qt5_add_translation(QM_FILES ${TS_FILES})
+if(Qt5LinguistTools_FOUND)
+    qt5_add_translation(QM_FILES ${TS_FILES})
+endif()
 
 add_executable(${project_name}
     ${PROJECT_SOURCE_FILES}

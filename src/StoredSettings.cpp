@@ -319,53 +319,6 @@ void SessionSettings::loadNoteFilterSettings(int& nWidth, int& nHeight) const
 }
 
 
-
-void SessionSettings::saveRenamerPatternsSettings(int nWidth, int nHeight)
-{
-    m_pSettings->setValue("fileRenamer/patterns/width", nWidth);
-    m_pSettings->setValue("fileRenamer/patterns/height", nHeight);
-}
-
-void SessionSettings::loadRenamerPatternsSettings(int& nWidth, int& nHeight) const
-{
-    nWidth = m_pSettings->value("fileRenamer/patterns/width").toInt();
-    nHeight = m_pSettings->value("fileRenamer/patterns/height").toInt();
-}
-
-
-void SessionSettings::saveTagEdtSettings(int nWidth, int nHeight, int nArtistsCase, int nOthersCase)
-{
-    m_pSettings->setValue("tagEditor/width", nWidth);
-    m_pSettings->setValue("tagEditor/height", nHeight);
-    m_pSettings->setValue("tagEditor/artistsCase", nArtistsCase);
-    m_pSettings->setValue("tagEditor/othersCase", nOthersCase);
-}
-
-void SessionSettings::loadTagEdtSettings(int& nWidth, int& nHeight, int& nArtistCase, int& nOthersCase) const
-{
-    nWidth = m_pSettings->value("tagEditor/width").toInt();
-    nHeight = m_pSettings->value("tagEditor/height").toInt();
-    nArtistCase = m_pSettings->value("tagEditor/artistsCase", -1).toInt();
-    nOthersCase = m_pSettings->value("tagEditor/othersCase", -1).toInt();
-
-    //splitterState = m_pSettings->value("tagEditor/splitterState").toByteArray();
-}
-
-
-
-void SessionSettings::saveTagEdtPatternsSettings(int nWidth, int nHeight)
-{
-    m_pSettings->setValue("tagEditor/patterns/width", nWidth);
-    m_pSettings->setValue("tagEditor/patterns/height", nHeight);
-}
-
-void SessionSettings::loadTagEdtPatternsSettings(int& nWidth, int& nHeight) const
-{
-    nWidth = m_pSettings->value("tagEditor/patterns/width").toInt();
-    nHeight = m_pSettings->value("tagEditor/patterns/height").toInt();
-}
-
-
 void SessionSettings::saveVector(const string& strPath, const vector<string>& v)
 {
     //  not sure how beginReadArray() & Co handle error cases, so it seems safer this way (considering that the users may want to alter the config file manually)

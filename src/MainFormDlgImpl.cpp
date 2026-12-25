@@ -66,9 +66,7 @@
 #include  "DataStream.h"
 #include  "ExternalToolDlgImpl.h"
 #include  "DebugDlgImpl.h"
-#include  "TagEditorDlgImpl.h"
 #include  "Mp3TransformThread.h"
-#include  "FileRenamerDlgImpl.h"
 #include  "ScanDlgImpl.h"
 #include  "SessionEditorDlgImpl.h"
 #include  "Id3Transf.h"
@@ -1061,8 +1059,6 @@ MainFormDlgImpl::MainFormDlgImpl(const string& strSession, bool bDefaultForVisib
     { m_pModifNormalizeB = new ModifInfoToolButton(m_pNormalizeB); connect(m_pModifNormalizeB, SIGNAL(clicked()), this, SLOT(on_m_pNormalizeB_clicked())); m_pNormalizeB = m_pModifNormalizeB; }
     { m_pModifReloadB = new ModifInfoToolButton(m_pReloadB); connect(m_pModifReloadB, SIGNAL(clicked()), this, SLOT(on_m_pReloadB_clicked())); m_pReloadB = m_pModifReloadB; }
 
-    { m_pModifRenameFilesB = new ModifInfoToolButton(m_pRenameFilesB); connect(m_pModifRenameFilesB, SIGNAL(clicked()), this, SLOT(on_m_pRenameFilesB_clicked())); m_pRenameFilesB = m_pModifRenameFilesB; }
-
     { QAction* p (new QAction(this)); p->setShortcut(QKeySequence("F1")); connect(p, SIGNAL(triggered()), this, SLOT(onHelp())); addAction(p); }
 
     /*{ QAction* p (new QAction(this)); p->setShortcut(QKeySequence("Ctrl+N")); connect(p, SIGNAL(triggered()), this, SLOT(onNext())); addAction(p); } //p->setShortcutContext(Qt::ApplicationShortcut);
@@ -1128,8 +1124,6 @@ MainFormDlgImpl::MainFormDlgImpl(const string& strSession, bool bDefaultForVisib
         m_pLowerHalfBtnW->setMinimumHeight(nHeight);
         m_pLowerHalfBtnW->setMaximumHeight(nHeight);
     }
-
-    connect(this, SIGNAL(tagEditorClosed()), m_pCommonData, SLOT(onFilterChanged())); // !!! needed because CommonData::mergeHandlerChanges() adds changed files that shouldn't normally be there in album / filter mode; the reason it does this is to allow comparisons after making changes, but this doesn't make much sense when those changes are done in the tag editor, (saving in the tag editor is different from regular transformations because album navigation is allowed)
 
     s_pGlobalDlg = this;
 
@@ -2512,63 +2506,6 @@ void MainFormDlgImpl::on_m_pNextB_clicked()
 }
 
 
-void MainFormDlgImpl::on_m_pTagEdtB_clicked()
-{
-    showBackupWarn();
-
-    if (m_pCommonData->getViewHandlers().empty())
-    {
-        showCritical(this, tr("Error"), tr("The file list is empty. You need to populate it before opening the tag editor."));
-        return;
-    }
-
-    m_pCommonData->setSongInCrtAlbum();
-
-    bool bDataSaved (false);
-    TagEditorDlgImpl dlg (this, m_pCommonData, m_transfConfig, bDataSaved);
-
-    //if (QDialog::Accepted == dlg.exec())
-    bool bToldAboutPatterns (m_pCommonData->m_bToldAboutPatterns);
-    string strCrt (dlg.run());
-    if (!bToldAboutPatterns && m_pCommonData->m_bToldAboutPatterns)
-    {
-        m_settings.saveMiscConfigSettings(m_pCommonData);
-    }
-
-    updateUi(strCrt); // needed because the tag editor might have called the config and changed things; it would be nicer to send a signal when config changes, but IIRC in Qt 4.3.1 resizing things in a dialog that opened another one doesn't work very well; (see also TagEditorDlgImpl::on_m_pQueryDiscogsB_clicked())
-
-    if (m_pCommonData->useFastSave())
-    {
-        if (bDataSaved) { fullReload(DONT_FORCE); }
-    }
-    else
-    {
-        emit tagEditorClosed();
-    }
-}
-
-
-void MainFormDlgImpl::on_m_pRenameFilesB_clicked()
-{
-    bool bUseCrtView (0 != (Qt::ControlModifier & m_pModifRenameFilesB->getModifiers()));
-
-    if (m_pCommonData->getViewHandlers().empty())
-    {
-        showCritical(this, tr("Error"), tr("The file list is empty. You need to populate it before opening the file rename tool."));
-        return;
-    }
-
-    m_pCommonData->setSongInCrtAlbum();
-
-    FileRenamerDlgImpl dlg (this, m_pCommonData, bUseCrtView);
-
-    //if (QDialog::Accepted == dlg.exec())
-    string strCrt (dlg.run());
-
-    updateUi(strCrt);
-}
-
-
 void MainFormDlgImpl::updateUi(const string& strCrt) // strCrt may be empty
 {
     saveIgnored();
@@ -2801,9 +2738,7 @@ void MainFormDlgImpl::resizeIcons()
     v.push_back(m_pCustomTransform2B);
     v.push_back(m_pCustomTransform3B);
     v.push_back(m_pCustomTransform4B);
-    v.push_back(m_pTagEdtB);
     v.push_back(m_pNormalizeB);
-    v.push_back(m_pRenameFilesB);
     v.push_back(m_pReloadB);
     v.push_back(m_pConfigB);
     v.push_back(m_pDebugB);

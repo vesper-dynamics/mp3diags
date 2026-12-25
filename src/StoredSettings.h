@@ -80,15 +80,6 @@ public:
     void saveExternalToolSettings(int nWidth, int nHeight);
     void loadExternalToolSettings(int& nWidth, int& nHeight) const;
 
-    void saveTagEdtPatternsSettings(int nWidth, int nHeight);
-    void loadTagEdtPatternsSettings(int& nWidth, int& nHeight) const;
-
-    void saveRenamerPatternsSettings(int nWidth, int nHeight);
-    void loadRenamerPatternsSettings(int& nWidth, int& nHeight) const;
-
-    void saveTagEdtSettings(int nWidth, int nHeight, int nArtistCase, int nTitleCase); // Case params are really enum
-    void loadTagEdtSettings(int& nWidth, int& nHeight, int& nArtistsCase, int& nOthersCase) const;
-
     void saveVector(const std::string& strPath, const std::vector<std::string>& v);
     std::vector<std::string> loadVector(const std::string& strPath, bool& bErr) const; // allows empty entries, but stops at the first missing entry, in which case sets bErr
 

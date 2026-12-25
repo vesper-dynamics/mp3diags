@@ -23,10 +23,10 @@
 #include  <QColorDialog>
 #include  <QPainter>
 #include  <QAction>
+#include  <QStyle>
 
 #include  "PaletteDlgImpl.h"
 
-#include  "TagEditorDlgImpl.h"
 #include  "Helpers.h"
 
 PaletteDlgImpl::PaletteDlgImpl(CommonData* pCommonData, QWidget* pParent) : QDialog(pParent, getNoResizeWndFlags()), Ui::PaletteDlg(), m_pCommonData(pCommonData) // not a "thread window", but doesn't need resizing anyway

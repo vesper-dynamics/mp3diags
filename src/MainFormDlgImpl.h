@@ -36,7 +36,6 @@
 #include  "StoredSettings.h"
 
 class ModifInfoToolButton;
-class TagWriter;
 class QScrollArea;
 class QStackedLayout;
 class QPoint;
@@ -93,8 +92,6 @@ public slots:
 
     void on_m_pAboutB_clicked();
 
-    void on_m_pTagEdtB_clicked();
-    void on_m_pRenameFilesB_clicked();
     void on_m_pDebugB_clicked();
     void on_m_pExportB_clicked();
 
@@ -162,7 +159,6 @@ private:
 
     ModifInfoToolButton* m_pModifNormalizeB;
     ModifInfoToolButton* m_pModifReloadB;
-    ModifInfoToolButton* m_pModifRenameFilesB;
     std::string m_strSession;
 
     void resizeIcons();
@@ -192,9 +188,6 @@ private:
     QString m_qstrNewVer; // needed by onNewVersionQueryFinished2()
 
     int m_nGlobalX, m_nGlobalY; // needed so fixCurrentNote() can be called on a timer, rather than directly (which seems to guarantee that tooltips are shown for menus in Linux; with a direct call it's sort of random; well, right-clicking on a non-current cell rather than left click followed by right click increases the odds of the tooltips not being shown)
-
-signals:
-    void tagEditorClosed();
 };
 
 class AssertSender : public QObject
