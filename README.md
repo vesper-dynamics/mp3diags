@@ -1,26 +1,51 @@
-MP3 Diags
----------
+# MP3 Diags (Updated Qt 6 / C++23 Fork)
 
-MP3 Diags finds problems in MP3 files and helps the user fix many of them. It looks at both the audio part (VBR info,
-quality, normalization) and the tags containing track information (ID3). It has a tag editor, which can download album
-information (including cover art) from MusicBrainz and Discogs, as well as paste data from the clipboard. Track
-information can also be extracted from a file's name. Another component is the file renamer, which can rename files
-based on the fields in their ID3V2 tag (artist, track number, album, genre, etc.).
+I used MP3 Diags for many, many years and simply wanted an updated version that builds cleanly on modern Linux systems without the extra clutter.
 
-For more detailed information visit https://mp3diags.sf.net/unstable and https://mp3diags.blogspot.com/
+This is an independent fork focused on MP3 Diags's core strength: scanning the binary structure of MP3 files (audio frames, VBR headers, null/unknown streams, truncated frames, and tag containers) and safely repairing structural issues.
 
-Installation
-------------
+> **Disclaimer:** I have not had any contact with—nor have I tried to contact—the original author(s) of MP3 Diags. This is simply a new version with features removed that I thought didn't belong in the tool, updated for modern C++ and Qt 6. My only goal is to make the tool available for people who want it, and that's it.
 
-In most cases it's easier to use pre-built binaries, which are available for
-Windows and for several other operating systems, including major Linux distributions. 
+## What changed in this fork
 
-Still, building from sources shouldn't be a huge deal.
+- **Removed unrelated features:** Stripped out the built-in tag editor, file renamer, MusicBrainz/Discogs album-info downloaders, and legacy Windows/qmake build scripts. (Read-only tag and cover art inspection remains intact.)
+- **Modernized to C++23:** Upgraded from C++11 to C++23, replaced removed `std::auto_ptr` usage with `std::unique_ptr`, and switched CMake to modern Boost imported targets.
+- **Ported to Qt 6:** Migrated from Qt 5 to Qt 6 (`Qt6::Widgets`, `Qt6::Xml`, `Qt6::Network`, `Qt6::LinguistTools`, and `Qt6::Core5Compat` for legacy ID3v1 character encodings), including replacing `QDirModel` with `QFileSystemModel` and `QDesktopWidget` with `QScreen`.
 
-The details for the official release can be found in the
-[main download page](https://mp3diags.sourceforge.net/unstable/010_getting_the_program.html), 
-while the build instructions for the code in the git repository can be seen at
-[htmlpreview.github.io](https://htmlpreview.github.io/?https://github.com/mciobanu/mp3diags/blob/master/doc/html/010_getting_the_program.html).
+## Building from source (Linux)
 
-**Note**: The Windows build is currently done on Windows 10. 
-No build was attempted on Windows 11 yet, but `CMake` is expected to work.
+### Dependencies
+
+- C++23 compiler (GCC / Clang)
+- CMake 3.16+ and Ninja (or Make)
+- Qt 6 (`Widgets`, `Xml`, `Network`, `LinguistTools`, `Core5Compat`)
+- Boost (`program_options`, `serialization`)
+- zlib
+
+On Arch / CachyOS:
+
+```sh
+sudo pacman -S cmake ninja qt6-base qt6-tools qt6-5compat boost zlib
+```
+
+### Compile and run
+
+```sh
+cmake -S . -B build/qt6 -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build/qt6
+./build/qt6/MP3Diags-unstable
+```
+
+## License
+
+Licensed under the **GNU General Public License v2** (see [COPYING](COPYING)), matching the original project.
+
+---
+
+## Original project (not associated with this fork)
+
+The links below are for the original MP3 Diags project by Marian Ciobanu. **They are not associated with this fork or with us in any way:**
+
+- Original GitHub repository: https://github.com/mciobanu/mp3diags
+- Original website: https://mp3diags.sf.net/unstable
+- Original blog: https://mp3diags.blogspot.com/
