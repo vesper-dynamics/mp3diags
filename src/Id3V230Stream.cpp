@@ -30,7 +30,7 @@
 #include  "Id3V240Stream.h"
 #include  "Helpers.h"
 #include  "Id3Transf.h"
-#include  "CommonData.h"
+#include  "CoreRuntime.h"
 
 
 
@@ -499,9 +499,7 @@ void Id3V230StreamWriter::setRecTime(const TagTimestamp& time)
 // if iTunes handling is disabled, TCON is left untouched; if WMP handling is enabled, TCON is either removed or set to "1", based on "b"
 void Id3V230StreamWriter::setVariousArtists(bool b)
 {
-    const CommonData* pCommonData (getCommonData());
-
-    if (pCommonData->m_bWmpVarArtists)
+    if (coreWmpVarArtists())
     {
         removeFrames(KnownFrames::LBL_WMP_VAR_ART());
         if (b)
@@ -510,7 +508,7 @@ void Id3V230StreamWriter::setVariousArtists(bool b)
         }
     }
 
-    if (pCommonData->m_bItunesVarArtists)
+    if (coreItunesVarArtists())
     {
         removeFrames(KnownFrames::LBL_ITUNES_VAR_ART());
         if (b)

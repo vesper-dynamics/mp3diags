@@ -28,9 +28,6 @@
 
 #include  <boost/version.hpp>
 
-#include  <QDesktopServices>
-#include  <QTableView>
-
 #ifndef WIN32
     #include  <QDir>
     #include  <sys/utsname.h>
@@ -41,17 +38,15 @@
     #include  <QSettings>
 #endif
 
-#include  <QWidget>
+#include  <QGradient>
 #include  <QUrl>
 #include  <QFileInfo>
-#include  <QNetworkRequest>
 #include  <QDir>
 #include  <QSettings>
 #include  <QProcess>
 #include  <QThread>
 
 #include  "Helpers.h"
-#include  "Widgets.h"
 #include  "Version.h"
 #include  "OsFile.h"
 
@@ -564,23 +559,6 @@ void writeZeros(ostream& out, int nCnt)
 }
 
 
-void listWidget(QWidget* p, int nIndent /* = 0*/)
-{
-    //if (nIndent > 1) { return; }
-    if (0 == nIndent) { cout << "\n----------------------------\n"; }
-    cout << string(nIndent*2, ' ') << convStr(p->objectName()) << " " << p->x() << " " << p->y() << " " << p->width() << " " << p->height() << endl;
-    QList<QWidget*> lst (p->findChildren<QWidget*>());
-    for (QList<QWidget*>::iterator it = lst.begin(); it != lst.end(); ++it)
-    {
-        QWidget* q (*it);
-        if (q->parentWidget() == p) // !!! needed because findChildren() reurns all descendants, not only children
-        {
-            listWidget(q, nIndent + 1);
-        }
-    }
-}
-
-
 // replaces invalid HTTP characters like ' ' or '"' with their hex code (%20 or %22)
 string escapeHttp(const string& s)
 {
@@ -1064,41 +1042,6 @@ string getWebHelpUrl()
 }
 
 
-// opens a web page from the documentation in the default browser;
-// first looks in several places on the local computer; if the file can't be found there, it goes to SourceForge
-void openHelp(const string& strFileName)
-{
-    const vector<QString>& v (getLocalHelpDirs());
-    QString strDir;
-    for (int i = 0; i < cSize(v); ++i)
-    {
-        if (QFileInfo(v[i] + convStr(strFileName)).isFile())
-        {
-            strDir = v[i];
-            break;
-        }
-    }
-
-    QString qs (strDir);
-    if (qs.isEmpty())
-    {
-        qs = convStr(getWebHelpUrl());
-    }
-    else
-    {
-        qs = QUrl::fromLocalFile(qs).toString();
-    }
-
-    qs = qs + convStr(strFileName);
-
-
-//qDebug("open %s", qs.toUtf8().constData());
-//logToGlobalFile(qs.toUtf8().constData());
-    CursorOverrider ovr;
-    QDesktopServices::openUrl(QUrl(qs, QUrl::TolerantMode));
-}
-
-
 // meant for displaying tooltips; converts some spaces to \n, so the tooltips have several short lines instead of a single wide line
 QString makeMultiline(const QString& qstrDescr)
 {
@@ -1296,9 +1239,7 @@ public:
                 if (bError && !s_bErrorReported)
                 {
                     s_bErrorReported = true;
-                    HtmlMsg::msg(0, 0, 0, 0, HtmlMsg::CRITICAL, tr("Error setting up shell integration"), tr("It appears that setting up shell integration didn't complete successfully. You might have to configure it manually.") + "<p/>"
-                                 + tr("This message will not be shown again until the program is restarted, even if more errors occur.")
-                                 , 400, 300, tr("O&K"));
+                    qWarning("Error setting up shell integration");
                 }
             }
         }
@@ -1757,59 +1698,6 @@ Timer::~Timer() {
 
 //=============================================================================================
 //=============================================================================================
-//=============================================================================================
 
-void decreaseRowHeaderFont(QTableView& qtableView)
-{
-#ifdef WIN32
-    // still needed on 2023.12.19
-    QFont font(qtableView.verticalHeader()->font());
-    auto sz(font.pointSizeF());
-    font.setPointSizeF(sz * 0.85);
-    qtableView.verticalHeader()->setFont(font);
-#endif
-}
-
-
-void setHeaderColor(QTableView* pTableView)
-{
-#ifdef WIN32   //ttt0: Review where is this actually needed. As of 2023.12.19, on Windows the header is white and the
-    // cells are also white.
-    pTableView->setStyleSheet("QHeaderView::section { background-color:#f8f8f8 }");
-#endif
-}
-
-
-//ttt2 F1 help was very slow on XP once, not sure why; later it was OK
-
-
-
-
-
-//ttt1 maybe switch to new spec, lower-case for exe name, package, and icons
-
-
-
-
-
-//=============================================================================================
-//=============================================================================================
-//=============================================================================================
-
-void setMp3DiagsUserAgent(QNetworkRequest& request)
-{
-    request.setRawHeader("User-Agent", "Mp3Diags/1.5 ( https://mp3diags.sourceforge.net/ )");
-    //header.setValue("User-Agent", "Firefox 52");
-}
-
-void setFirefoxUserAgent(QNetworkRequest& request)
-{
-    request.setRawHeader("User-Agent", "Mozilla/5.0 (X11; Linux x86_64; rv:120.0) Gecko/20100101 Firefox/120.0");
-}
-
-void setAcceptGzip(QNetworkRequest& request)
-{
-    request.setRawHeader("Accept-Encoding", "gzip");
-}
 
 

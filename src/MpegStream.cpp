@@ -29,7 +29,6 @@
 
 #include  "MpegStream.h"
 #include  "Mp3Manip.h"
-#include  "Widgets.h"  // for GlobalTranslHlp
 
 
 using namespace std;

@@ -25,7 +25,7 @@
 
 #include  <string>
 
-#include  <QApplication> // for translation
+#include  <QCoreApplication> // for translation
 
 #include  "CbException.h"
 

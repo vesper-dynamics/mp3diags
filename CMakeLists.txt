@@ -110,27 +110,83 @@ endif()
 message(STATUS "CMAKE_BUILD_TYPE: ${CMAKE_BUILD_TYPE}")
 message(STATUS "BUILD_TYPE: ${BUILD_TYPE}")
 
-set(PROJECT_SOURCE_FILES
-        src/About.ui
-        src/AboutDlgImpl.cpp
-        src/AboutDlgImpl.h
+set(MP3DIAGS_CORE_SOURCES
         src/ApeStream.cpp
         src/ApeStream.h
         src/CbException.cpp
         src/CbException.h
+        src/CommonTypes.cpp
+        src/CommonTypes.h
+        src/CoreRuntime.cpp
+        src/CoreRuntime.h
+        src/DataStream.cpp
+        src/DataStream.h
+        src/FileEnum.cpp
+        src/FileEnum.h
+        src/fstream_unicode.cpp
+        src/fstream_unicode.h
+        src/Helpers.cpp
+        src/Helpers.h
+        src/Id3Transf.cpp
+        src/Id3Transf.h
+        src/Id3V230Stream.cpp
+        src/Id3V230Stream.h
+        src/Id3V240Stream.cpp
+        src/Id3V240Stream.h
+        src/Id3V2Stream.cpp
+        src/Id3V2Stream.h
+        src/LyricsStream.cpp
+        src/LyricsStream.h
+        src/Mp3Manip.cpp
+        src/Mp3Manip.h
+        src/MpegFrame.cpp
+        src/MpegFrame.h
+        src/MpegStream.cpp
+        src/MpegStream.h
+        src/Notes.cpp
+        src/Notes.h
+        src/OsFile.cpp
+        src/OsFile.h
+        src/PausableThread.cpp
+        src/PausableThread.h
+        src/SerSupport.cpp
+        src/SerSupport.h
+        src/StructuralTransformation.cpp
+        src/StructuralTransformation.h
+        src/Transformation.cpp
+        src/Transformation.h
+        src/Version.cpp
+        src/Version.h
+)
+
+add_library(mp3diags_core STATIC ${MP3DIAGS_CORE_SOURCES})
+add_library(mp3diags::core ALIAS mp3diags_core)
+
+target_include_directories(mp3diags_core PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
+)
+
+target_link_libraries(mp3diags_core PUBLIC
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Core5Compat
+    ZLIB::ZLIB
+    Boost::serialization
+)
+
+set(PROJECT_SOURCE_FILES
+        src/About.ui
+        src/AboutDlgImpl.cpp
+        src/AboutDlgImpl.h
         src/CheckedDir.cpp
         src/CheckedDir.h
         src/ColumnResizer.cpp
         src/ColumnResizer.h
         src/CommonData.cpp
         src/CommonData.h
-        src/CommonTypes.cpp
-        src/CommonTypes.h
         src/Config.ui
         src/ConfigDlgImpl.cpp
         src/ConfigDlgImpl.h
-        src/DataStream.cpp
-        src/DataStream.h
         src/Debug.ui
         src/DebugDlgImpl.cpp
         src/DebugDlgImpl.h
@@ -146,59 +202,31 @@ set(PROJECT_SOURCE_FILES
         src/ExternalTool.ui
         src/ExternalToolDlgImpl.cpp
         src/ExternalToolDlgImpl.h
-        src/FileEnum.cpp
-        src/FileEnum.h
         src/FilesModel.cpp
         src/FilesModel.h
-        src/fstream_unicode.cpp
-        src/fstream_unicode.h
         src/FullSizeImgDlg.cpp
         src/FullSizeImgDlg.h
-        src/Helpers.cpp
-        src/Helpers.h
-        src/Id3Transf.cpp
-        src/Id3Transf.h
-        src/Id3V230Stream.cpp
-        src/Id3V230Stream.h
-        src/Id3V240Stream.cpp
-        src/Id3V240Stream.h
-        src/Id3V2Stream.cpp
-        src/Id3V2Stream.h
         src/LogModel.cpp
         src/LogModel.h
-        src/LyricsStream.cpp
-        src/LyricsStream.h
         src/main.cpp
         src/MainForm.ui
         src/MainFormDlgImpl.cpp
         src/MainFormDlgImpl.h
-        src/Mp3Manip.cpp
-        src/Mp3Manip.h
         src/Mp3TransformThread.cpp
         src/Mp3TransformThread.h
-        src/MpegFrame.cpp
-        src/MpegFrame.h
-        src/MpegStream.cpp
-        src/MpegStream.h
         src/MultiLineTvDelegate.cpp
         src/MultiLineTvDelegate.h
         src/NoteFilter.ui
         src/NoteFilterDlgImpl.cpp
         src/NoteFilterDlgImpl.h
-        src/Notes.cpp
-        src/Notes.h
         src/NotesModel.cpp
         src/NotesModel.h
-        src/OsFile.cpp
-        src/OsFile.h
         src/Palette.ui
         src/PaletteDlgImpl.cpp
         src/PaletteDlgImpl.h
         src/Scan.ui
         src/ScanDlgImpl.cpp
         src/ScanDlgImpl.h
-        src/SerSupport.cpp
-        src/SerSupport.h
         src/SessionEditor.ui
         src/SessionEditorDlgImpl.cpp
         src/SessionEditorDlgImpl.h
@@ -209,21 +237,16 @@ set(PROJECT_SOURCE_FILES
         src/StoredSettings.h
         src/StreamsModel.cpp
         src/StreamsModel.h
-        src/StructuralTransformation.cpp
-        src/StructuralTransformation.h
         src/TagReadPanel.cpp
         src/TagReadPanel.h
         src/ThreadRunner.ui
         src/ThreadRunnerDlgImpl.cpp
         src/ThreadRunnerDlgImpl.h
-        src/Transformation.cpp
-        src/Transformation.h
         src/Translation.cpp
         src/Translation.h
+        src/UiHelpers.cpp
         src/UniqueNotesModel.cpp
         src/UniqueNotesModel.h
-        src/Version.cpp
-        src/Version.h
         src/Widgets.cpp
         src/Widgets.h
         ${TS_FILES}
@@ -236,34 +259,32 @@ set(PROJECT_RESOURCE_FILES
 qt_add_resources(PROJECT_RESOURCES ${PROJECT_RESOURCE_FILES})
 
 if(WIN32)
-#        set(qm_output_location "translations_qm")
-#        message(STATUS "Creating dir ${qm_output_location}")
-#        file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/${qm_output_location}")
 else()
     set(qm_output_location ".")
 endif()
 
 set_source_files_properties(${TS_FILES} PROPERTIES OUTPUT_LOCATION "${qm_output_location}")
-#qt5_create_translation(QM_FILES ${CMAKE_SOURCE_DIR} ${TS_FILES}) # !!! We don't want qt5_create_translation, which has a tendency to delete the .ts files due
-# to them "being generated from sources". Instead, we update them manually as needed, via lupdate-qt5 and treat them here as sources
-#qt5_add_translation(QM_FILES ${CMAKE_SOURCE_DIR} ${TS_FILES})
 qt_add_translation(QM_FILES ${TS_FILES})
 
 add_executable(${project_name}
     ${PROJECT_SOURCE_FILES}
     ${PROJECT_RESOURCES}
     ${QM_FILES}
-    ${WIN32_RESOURCES} # this not being defined on Linux seems OK
+    ${WIN32_RESOURCES}
 )
 
 target_link_libraries(${project_name} PRIVATE
+    mp3diags::core
     Qt6::Widgets
     Qt6::Xml
     Qt6::Network
-    Qt6::Core5Compat
-    ZLIB::ZLIB
     Boost::program_options
-    Boost::serialization)
+)
+
+enable_testing()
+add_executable(mp3diags_core_test tests/core_smoke_test.cpp)
+target_link_libraries(mp3diags_core_test PRIVATE mp3diags::core)
+add_test(NAME mp3diags_core_smoke COMMAND mp3diags_core_test)
 
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

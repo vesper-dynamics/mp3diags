@@ -26,7 +26,7 @@
 #include  <vector>
 #include  <istream>
 
-#include  <QApplication> // for translation
+#include  <QCoreApplication> // for translation
 
 #include  "DataStream.h"
 

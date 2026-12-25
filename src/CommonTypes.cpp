@@ -31,10 +31,8 @@
 #include  "CommonTypes.h"
 
 #include  "Helpers.h"
-#include  "FullSizeImgDlg.h"
 
 #include  "DataStream.h" // for translations
-#include  "Widgets.h" // for translation
 
 using namespace std;
 
@@ -188,14 +186,6 @@ QString ImageInfo::getTextDescr(const QString& qstrSep /* = "\n"*/) const
     QString s = QString::asprintf("%dx%d", getWidth(), getHeight());
     s += qstrSep + TagReader::tr(getImageType());
     return s;
-}
-
-
-void ImageInfo::showFull(QWidget* pParent) const
-{
-    FullSizeImgDlg dlg (pParent, *this);
-
-    dlg.exec();
 }
 
 

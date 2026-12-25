@@ -73,6 +73,7 @@
 #include  "ExportDlgImpl.h"
 #include  "Version.h"
 #include  "Translation.h"
+#include  "CoreRuntime.h"
 
 
 using namespace std;
@@ -86,15 +87,12 @@ using namespace Version;
 
 MainFormDlgImpl* getGlobalDlg();  //ttt2 review
 
-void trace(const string& s)
+void guiTrace(const string& s)
 {
     MainFormDlgImpl* p (getGlobalDlg());
-    //p->m_pContentM->append(convStr(s));
-    //p->m_pCommonData->m_qstrContent += convStr(s);
-    //p->m_pCommonData->m_qstrContent += "\n";
     if (0 != p && 0 != p->m_pCommonData)
     {
-        p->m_pCommonData->trace(s); //ttt if p->m_pCommonData==0 or p==0 use logToGlobalFile(); 2009.09.08 - better not: this is "trace"; it makes sense to log errors before p->m_pCommonData is set up, but this is not the place to do it
+        p->m_pCommonData->trace(s);
     }
 }
 
@@ -405,7 +403,7 @@ namespace
 
 
 
-void traceToFile(const string& s, int nLevelChange)
+static void guiTraceToFile(const string& s, int nLevelChange)
 {
     s_fileTracer.traceToFile(s, nLevelChange);
 }
@@ -415,9 +413,7 @@ void setupTraceToFile(bool b)
     s_fileTracer.enable2(b);
 }
 
-
-
-void traceLastStep(const string& s, int nLevelChange)
+static void guiTraceLastStep(const string& s, int nLevelChange)
 {
     s_fileTracer.traceLastStep(s, nLevelChange);
 }
@@ -457,7 +453,7 @@ void MainFormDlgImpl::showRestartAfterCrashMsg(const QString& qstrText, const QS
 }
 
 
-void logAssert(const char* szFile, int nLine, const char* szCond)
+static void guiLogAssert(const char* szFile, int nLine, const char* szCond)
 {
     //showCritical(0, "Assertion failure", QString("Assertion failure in file %1, line %2: %3").arg(szFile).arg(nLine).arg(szCond), QMessageBox::Close);
     /*QMessageBox dlg (QMessageBox::Critical, "Assertion failure", QString("Assertion failure in file %1, line %2: %3").arg(szFile).arg(nLine).arg(szCond), QMessageBox::Close, getThreadLocalDlgList().getDlg(), Qt::Dialog | Qt::MSWindowsFixedSizeDialogHint | Qt::WindowStaysOnTopHint);*/
@@ -500,11 +496,41 @@ void logAssert(const char* szFile, int nLine, const char* szCond)
     }
 }
 
-void logAssert(const char* szFile, int nLine, const char* szCond, const std::string& strAddtlInfo)
+static void guiLogAssertExtra(const char* szFile, int nLine, const char* szCond, const std::string& strAddtlInfo)
 {
     string s (string(szCond) + "; additional info: " + strAddtlInfo);
     logAssert(szFile, nLine, s.c_str());
 }
+
+namespace {
+bool guiItunesVarArtists()
+{
+    const CommonData* p (getCommonData());
+    return p ? p->m_bItunesVarArtists : true;
+}
+
+bool guiWmpVarArtists()
+{
+    const CommonData* p (getCommonData());
+    return p ? p->m_bWmpVarArtists : true;
+}
+
+struct GuiCoreHooksRegistrar
+{
+    GuiCoreHooksRegistrar()
+    {
+        CoreHooks hooks;
+        hooks.traceFn = &guiTrace;
+        hooks.traceToFileFn = &guiTraceToFile;
+        hooks.traceLastStepFn = &guiTraceLastStep;
+        hooks.logAssertFn = &guiLogAssert;
+        hooks.logAssertExtraFn = &guiLogAssertExtra;
+        hooks.itunesVarArtistsFn = &guiItunesVarArtists;
+        hooks.wmpVarArtistsFn = &guiWmpVarArtists;
+        setCoreHooks(hooks);
+    }
+} g_guiCoreHooksRegistrar;
+} // namespace
 
 
 void MainFormDlgImpl::onShowAssert()
@@ -686,12 +712,6 @@ MainFormDlgImpl* getGlobalDlg()
 QWidget* getMainForm()
 {
     return getGlobalDlg();
-}
-
-static PausableThread* s_pSerThread;
-PausableThread* getSerThread() //ttt2 global function
-{
-    return s_pSerThread;
 }
 
 
@@ -1339,9 +1359,9 @@ void MainFormDlgImpl::onShow()
         dlg.setWindowIcon(QIcon(":/images/logo.svg"));
 
         dlg.setWindowTitle(tr("Loading data"));
-        s_pSerThread = p;
+        setSerThread(p);
         dlg.exec();
-        s_pSerThread = 0;
+        setSerThread(nullptr);
         m_nScanWidth = dlg.width();
         m_pCommonData->setCrtAtStartup();
 
@@ -1412,9 +1432,9 @@ void MainFormDlgImpl::fullReload(bool bForceReload)
     dlg.setWindowIcon(QIcon(":/images/logo.svg"));
 
     dlg.setWindowTitle(tr("Saving data"));
-    s_pSerThread = p;
+    setSerThread(p);
     dlg.exec();
-    s_pSerThread = 0;
+    setSerThread(nullptr);
     m_nScanWidth = dlg.width();
 
     if (!strErr.empty())

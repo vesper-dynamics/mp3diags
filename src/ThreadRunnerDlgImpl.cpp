@@ -30,64 +30,6 @@
 
 #include  "Helpers.h"
 
-
-PausableThread::PausableThread(/*QObject* pParent = 0*/) : /*QThread(pParent),*/ m_bPaused(false), m_bAborted(false)
-{
-    static bool s_bRegistered (false);
-    if (!s_bRegistered)
-    {
-        s_bRegistered = true;
-        qRegisterMetaType<StrList>("StrList");
-    }
-}
-
-
-/*virtual*/ PausableThread::~PausableThread()
-{
-//qDebug("thread destroyed");
-}
-
-void PausableThread::pause()
-{
-    m_bPaused = true; // !!! no synch needed
-}
-
-
-void PausableThread::resume()
-{
-    QMutexLocker lck(&m_mutex);
-    m_bPaused = false;
-    m_waitCondition.wakeAll();
-}
-
-
-void PausableThread::abort()
-{
-    QMutexLocker lck(&m_mutex);
-    m_bAborted = true;
-    m_waitCondition.wakeAll();
-}
-
-
-void PausableThread::checkPause() // if m_bPaused is set, it waits until resume() or abort() get called; otherwise it returns immediately
-{
-    if (!m_bPaused) { return; }
-
-    QMutexLocker lck(&m_mutex);
-    if (!m_bPaused) { return; } // !!! it was tested 2 lines above, but might have changed after that; now it's a different story, because it's protected by the mutex;
-    if (m_bAborted) { return; }
-
-    m_waitCondition.wait(&m_mutex);
-}
-
-
-//=====================================================================================================================
-//=====================================================================================================================
-//=====================================================================================================================
-
-
-
-
 ThreadRunnerDlgImpl::ThreadRunnerDlgImpl(QWidget* pParent, Qt::WindowFlags flags, PausableThread* pThread, bool bShowCounter, TruncatePos eTruncatePos, bool bShowPauseAbort /* = true*/) :
     QDialog(pParent, flags),
     Ui::ThreadRunnerDlg(),

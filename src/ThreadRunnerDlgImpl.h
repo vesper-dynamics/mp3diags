@@ -24,99 +24,12 @@
 #define ThreadRunnerDlgImplH
 
 #include <QDialog>
-#include <QThread>
-#include <QMutex>
-#include <QWaitCondition>
 #include <QTimer>
 
 #include <vector>
 
+#include "PausableThread.h"
 #include "ui_ThreadRunner.h"
-
-
-
-typedef QList<QString> StrList;
-
-//=====================================================================================================================
-//=====================================================================================================================
-//=====================================================================================================================
-
-/*
-This class is supposed to be derived from to create the actual thread class, then instantiated and passed to a ThreadRunnerDlgImpl, which will handle the thread.
-
-Usage:
-
-A) The user thread calls "pause()", "resume()" or "abort()" as needed.
-
-B) The class derived from PausableThread must declare a CompleteNotif at the beginning of its "run()" function.
-
-C) The class derived from PausableThread should do these things periodically in run():
-    1) have something like this: "if (isAborted()) return;"
-    2) call "checkPause()"; this call blocks if the user called "pause()"
-    3) emit "stepChanged()", to allow progress to be displayed in the associated dialog
-
-D) The class derived from PausableThread must call "setSuccess(true)" on the CompleteNotif variable just before exiting, if the execution was successful.
-
-
-Notes:
-- the user thread shouldn't make any assumptions about how long it would take for a step in PausableThread, but this should not be long (less than 0.1 s)
-- in order to help performance it is possible that one more step in PausableThread will be executed after sending pause(); (functionally this shouldn't matter, because it's the same as if pause() was called just after PausableThread checked if it should pause)
-
-Another functionality this class provides is "sleep". The sleep functions in QThread are protected but occasionally useful, so they are exposed here. //ttt2 perhaps create separate class / free functions
-
-*/
-class PausableThread : public QThread
-{
-    Q_OBJECT
-
-    QMutex m_mutex;
-    QWaitCondition m_waitCondition;
-
-    bool m_bPaused;  // set by pause() / resume() ; derived classes should check it periodically by calling isPaused()
-    bool m_bAborted; // set by abort() ; derived classes should check it periodically by calling isAborted()
-
-protected:
-    //bool isPaused() const { return m_bPaused; } // !!! no synch needed
-    class CompleteNotif
-    {
-        bool m_bSuccess;
-        PausableThread* m_pThread;
-    public:
-        CompleteNotif(PausableThread* pThread) : m_bSuccess(false), m_pThread(pThread) {}
-        ~CompleteNotif() { m_pThread->notifComplete(m_bSuccess); }
-        void setSuccess(bool bSuccess) { m_bSuccess = bSuccess; }
-    };
-
-public:
-    PausableThread(/*QObject* pParent = 0*/);
-    virtual ~PausableThread();
-
-
-    bool isAborted() const { return m_bAborted; } // !!! no synch needed
-    void checkPause(); // if m_bPaused is set, it waits until resume() or abort() get called; otherwise it returns immediately
-    //void emitStepChanged(const QString& qstrLabel1, const QString& qstrLabel2 = "", const QString& qstrLabel3 = "", const QString& qstrLabel4 = "") { emit stepChanged(qstrLabel1, qstrLabel2, qstrLabel3, qstrLabel4); }
-    void emitStepChanged(const StrList& v, int nStep = -1) { emit stepChanged(v, nStep); }
-
-//public slots:
-//private slots:
-    void pause();
-    void resume();
-
-    void abort();
-
-    using QThread::msleep;
-    using QThread::sleep;
-    using QThread::usleep;
-private:
-    friend class ThreadRunnerDlgImpl;
-    friend class PausableThread::CompleteNotif;
-    void notifComplete(bool bSuccess) { emit completed(bSuccess); }
-
-signals:
-    //void stepChanged(const QString& qstrLabel1, const QString& qstrLabel2, const QString& qstrLabel3, const QString& qstrLabel4);
-    void stepChanged(const StrList& v, int nStep); // normally nStep should be -1, which causes the steps to be handled automatically;
-    void completed(bool bSuccess);
-};
 
 
 //=====================================================================================================================

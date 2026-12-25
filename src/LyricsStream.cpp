@@ -29,7 +29,6 @@
 #include  "LyricsStream.h"
 
 #include  "Helpers.h"
-#include  "Widgets.h"
 
 
 using namespace std;
@@ -284,7 +283,6 @@ ImageInfo LyricsStream::readImage(const QString& strRelName) const //ttt2 perhap
 
     if (f.open(QIODevice::ReadOnly))
     {
-        CursorOverrider crsOv;
 
         int nSize ((int)f.size());
         QByteArray comprImg (f.read(nSize));

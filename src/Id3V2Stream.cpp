@@ -28,7 +28,6 @@
 #include  "MpegStream.h"
 #include  "Helpers.h"
 #include  "CommonData.h"
-#include  "Widgets.h"  // for GlobalTranslHlp
 
 
 using namespace std;

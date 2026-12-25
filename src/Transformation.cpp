@@ -24,7 +24,6 @@
 #include  <iomanip>
 
 #include  <QDir>
-#include  <QMessageBox>
 
 #include  "Transformation.h"
 
@@ -32,7 +31,6 @@
 #include  "OsFile.h"
 #include  "Mp3Manip.h"
 #include  "CommonData.h"
-#include  "Widgets.h"
 
 
 using namespace std;
@@ -205,7 +203,7 @@ TransfConfig::TransfConfig(
 
     if (nOptions >= 0x00040000)
     { // only the first 18 bits are supposed to be used; if more seem to be used, it is because of a manually entered wrong value or because a change in the bitfield representation;
-        showCritical(getMainForm(), tr("Error"), tr("Invalid value found for file settings. Reverting to default settings."));
+        qWarning("Invalid value found for file settings. Reverting to default settings.");
         nOptions = -1;
         m_bInitError = true;
     }

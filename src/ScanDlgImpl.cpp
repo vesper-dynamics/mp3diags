@@ -22,6 +22,7 @@
 
 #include  <QHeaderView>
 #include  <QAction>
+#include  <QTimer>
 
 #include  "ScanDlgImpl.h"
 

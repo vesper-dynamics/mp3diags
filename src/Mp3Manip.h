@@ -31,7 +31,7 @@
 #include  <boost/serialization/split_free.hpp>
 
 #include  "Notes.h"
-#include  "ThreadRunnerDlgImpl.h"
+#include  "PausableThread.h"
 #include  "CbException.h"
 
 class Id3V2StreamBase;

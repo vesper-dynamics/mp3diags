@@ -29,7 +29,7 @@
 #include  <iosfwd>
 #include  <stdexcept>
 
-#include  <QApplication> // for translation
+#include  <QCoreApplication> // for translation
 
 #include  "SerSupport.h"
 #include  <boost/serialization/split_member.hpp>

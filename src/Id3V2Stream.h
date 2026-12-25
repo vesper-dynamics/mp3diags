@@ -25,7 +25,7 @@
 
 #include  <iosfwd>
 
-#include  <QApplication> // for translation
+#include  <QCoreApplication> // for translation
 
 #include  "DataStream.h"
 

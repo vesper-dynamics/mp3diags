@@ -227,6 +227,10 @@ Mp3Handler::Mp3Handler(const string& strFileName, bool bStoreTraceNotes, const Q
         }
 
         bfr.str(string());
+        if (readBuffer.empty())
+        {
+            readBuffer.resize(65536);
+        }
         const int READ_SIZE (cSize(readBuffer));
         streamsize nTotalRead (0);
         for (;;)

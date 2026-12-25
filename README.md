@@ -11,6 +11,7 @@ This is an independent fork focused on MP3 Diags's core strength: scanning the b
 - **Removed unrelated features:** Stripped out the built-in tag editor, file renamer, MusicBrainz/Discogs album-info downloaders, and legacy Windows/qmake build scripts. (Read-only tag and cover art inspection remains intact.)
 - **Modernized to C++23:** Upgraded from C++11 to C++23, replaced removed `std::auto_ptr` usage with `std::unique_ptr`, and switched CMake to modern Boost imported targets.
 - **Ported to Qt 6:** Migrated from Qt 5 to Qt 6 (`Qt6::Widgets`, `Qt6::Xml`, `Qt6::Network`, `Qt6::LinguistTools`, and `Qt6::Core5Compat` for legacy ID3v1 character encodings), including replacing `QDirModel` with `QFileSystemModel` and `QDesktopWidget` with `QScreen`.
+- **Separated `mp3diags_core` library:** Split the MP3 scanner, stream parsers, diagnostics, and repair transforms into a standalone static library target (`mp3diags::core`) with zero `Qt6::Widgets` dependency, verified by a headless CTest smoke test (`ctest`).
 
 ## Building from source (Linux)
 

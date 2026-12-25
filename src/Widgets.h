@@ -81,11 +81,6 @@ void showWarning(QWidget* pParent, const QString& qstrTitle, const QString& qstr
 void showCritical(QWidget* pParent, const QString& qstrTitle, const QString& qstrMessage);
 void showInfo(QWidget* pParent, const QString& qstrTitle, const QString& qstrMessage);
 
-class GlobalTranslHlp
-{
-    Q_DECLARE_TR_FUNCTIONS(GlobalTranslHlp)
-};
-
 
 class QDialog;
 

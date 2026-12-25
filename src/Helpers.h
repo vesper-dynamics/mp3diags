@@ -33,7 +33,13 @@
 #include  <vector>
 
 //#include  <QString>
+#include  <QCoreApplication>
 #include  <QStringList>  // ttt2 what we really want is QString; however, by including QString directly, lots of warnings get displayed; perhaps some defines are needed but don't know which; so we just include QStringList to avoid the warnings
+
+class GlobalTranslHlp
+{
+    Q_DECLARE_TR_FUNCTIONS(GlobalTranslHlp)
+};
 
 class QTableView;
 
@@ -341,6 +347,7 @@ void configureGradient(QGradient& grad, const QColor& col, double dStart, double
 void openHelp(const std::string& strFileName);
 
 std::string getWebHelpUrl();
+std::vector<QString> getLocalHelpDirs();
 
 
 // meant for displaying tooltips; converts some spaces to \n, so the tooltips have several short lines instead of a single wide line

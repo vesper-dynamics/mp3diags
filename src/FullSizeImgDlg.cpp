@@ -69,6 +69,12 @@ FullSizeImgDlg::FullSizeImgDlg(QWidget* pParent, const ImageInfo& imageInfo) : Q
 }
 
 
+void ImageInfo::showFull(QWidget* pParent) const
+{
+    FullSizeImgDlg dlg (pParent, *this);
+    dlg.exec();
+}
+
 void FullSizeImgDlg::onCopy()
 {
 #ifndef WIN32

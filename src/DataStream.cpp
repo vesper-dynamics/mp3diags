@@ -29,7 +29,7 @@
 #include  "Helpers.h"
 #include  "MpegFrame.h"
 #include  "MpegStream.h"
-#include  "CommonData.h"
+#include  "CoreRuntime.h"
 
 
 using namespace std;
@@ -401,9 +401,8 @@ std::string TagReader::getValue(Feature f) const
 /*static*/ string TagReader::getVarArtistsValue() // what getValue(VARIOUS_ARTISTS) returns for VA tags, based on global configuration
 {
     string s;
-    const CommonData* pCommonData (getCommonData());
-    if (pCommonData->m_bItunesVarArtists) { s += "i"; }
-    if (pCommonData->m_bWmpVarArtists) { s += "w"; }
+    if (coreItunesVarArtists()) { s += "i"; }
+    if (coreWmpVarArtists()) { s += "w"; }
     return s;
 }
 

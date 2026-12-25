@@ -21,6 +21,7 @@
 
 
 #include  <QMessageBox>
+#include  <QTimer>
 #include  <QFileDialog>
 #include  <QTextCodec>
 #include  <QSettings>

@@ -28,7 +28,6 @@
 #include  "DataStream.h"
 #include  "Helpers.h"
 #include  "Notes.h"
-#include  "Widgets.h"  // for GlobalTranslHlp
 
 
 using namespace std;
