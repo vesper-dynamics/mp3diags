@@ -29,6 +29,7 @@
 //#include  <QColor>
 #include  <QFont>
 #include  <QDateTime>
+#include  <QTextCodec>
 
 #include  "SerSupport.h"
 

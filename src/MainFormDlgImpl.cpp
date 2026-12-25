@@ -34,7 +34,7 @@
 #include  <QStackedLayout>
 #include  <QHeaderView>
 #include  <QTimer>
-#include  <QDesktopWidget>
+#include  <QScreen>
 #include  <QToolTip>
 #include  <QSettings>
 #include  <QTime>
@@ -1197,7 +1197,7 @@ void MainFormDlgImpl::initializeUi()
 
     if (m_nScanWidth <= 400)
     {
-        QRect r (QApplication::desktop()->availableGeometry());
+        QRect r (QGuiApplication::primaryScreen()->availableGeometry());
         m_nScanWidth = min(1600, r.width());
         if (m_nScanWidth > 1200)
         {
@@ -1212,7 +1212,7 @@ void MainFormDlgImpl::initializeUi()
 
     if (nWidth > 400 && nHeight > 400)
     {
-        QRect r (QApplication::desktop()->availableGeometry());
+        QRect r (QGuiApplication::primaryScreen()->availableGeometry());
         const int nApprox (16);
 
 #ifndef WIN32
@@ -2951,7 +2951,7 @@ namespace
         {
             m_pStream = p;
             m_pos = p->getPos();
-            m_qstrAction = tr("Remove stream %1 at address 0x%2").arg(p->getTranslatedDisplayName()).arg(m_pos, 0, 16);
+            m_qstrAction = tr("Remove stream %1 at address 0x%2").arg(p->getTranslatedDisplayName()).arg(static_cast<qint64>(m_pos), 0, 16);
         }
 
         /*override*/ const char* getActionName() const { return getClassName(); }
@@ -3467,7 +3467,7 @@ struct TestThread01 : public PausableThread
             checkPause();
 
             QString s;
-            s.sprintf("step %d", i);
+            s = QString::asprintf("step %d", i);
             StrList l;
             l.push_back(s);
             emit stepChanged(l, -1);

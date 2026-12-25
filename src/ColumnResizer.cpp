@@ -69,7 +69,7 @@ SimpleQTableViewWidthInterface::SimpleQTableViewWidthInterface(QTableView& tbl) 
         }
         else
         {
-            m_vnHdrWidth[j] = fontMetrics.width(m_pModel->headerData(j, Qt::Horizontal).toString()) + 8/*2*QApplication::style()->pixelMetric(QStyle::PM_DefaultFrameWidth)*/; // PM_DefaultFrameWidth is not THE thing to use, but it's one way to get some spacing for the header; (well it turned up to be too small, so it got replaced by 8; probably look at the source to see what should be used)
+            m_vnHdrWidth[j] = fontMetrics.horizontalAdvance(m_pModel->headerData(j, Qt::Horizontal).toString()) + 8/*2*QApplication::style()->pixelMetric(QStyle::PM_DefaultFrameWidth)*/; // PM_DefaultFrameWidth is not THE thing to use, but it's one way to get some spacing for the header; (well it turned up to be too small, so it got replaced by 8; probably look at the source to see what should be used)
         }
     }
 }
@@ -88,7 +88,7 @@ SimpleQTableViewWidthInterface::SimpleQTableViewWidthInterface(QTableView& tbl) 
     QFontMetrics fontMetrics (font);
 
     QString qstrVal (m_pModel->data(m_pModel->index(nRow, nCol)).toString());
-    int nWidth (fontMetrics.width(qstrVal + "a"));  //ttt0: Adding an "a" is wrong, but it's a workaround for
+    int nWidth (fontMetrics.horizontalAdvance(qstrVal + "a"));  //ttt0: Adding an "a" is wrong, but it's a workaround for
     // a bug noticed in Tumbleweed, when not enough space was used for "Don't Tell Me That It's Over" and others.
     // Note that horizontalAdvance didn't make any difference.
     return nWidth + 2*nMargin + 1; // the "+1" is for the width of the line separating columns
@@ -159,7 +159,7 @@ SimpleQTreeWidgetWidthInterface::SimpleQTreeWidgetWidthInterface(QTreeWidget& tb
         }
         else
         {
-            m_vnHdrWidth[j] = fontMetrics.width(m_tbl.headerItem()->text(j)) + 8/*2*QApplication::style()->pixelMetric(QStyle::PM_DefaultFrameWidth)*/; // PM_DefaultFrameWidth is not THE thing to use, but it's one way to get some spacing for the header; (well it turned up to be too small, so it got replaced by 8; probably look at the source to see what should be used)
+            m_vnHdrWidth[j] = fontMetrics.horizontalAdvance(m_tbl.headerItem()->text(j)) + 8/*2*QApplication::style()->pixelMetric(QStyle::PM_DefaultFrameWidth)*/; // PM_DefaultFrameWidth is not THE thing to use, but it's one way to get some spacing for the header; (well it turned up to be too small, so it got replaced by 8; probably look at the source to see what should be used)
         }
     }
 }
@@ -180,7 +180,7 @@ SimpleQTreeWidgetWidthInterface::SimpleQTreeWidgetWidthInterface(QTreeWidget& tb
     QFontMetrics fontMetrics (font);
 
     QString qstrVal (m_tbl.topLevelItem(nRow)->text(nCol));
-    int nWidth (fontMetrics.width(qstrVal));
+    int nWidth (fontMetrics.horizontalAdvance(qstrVal));
     return nWidth + 2*nMargin;
 }
 

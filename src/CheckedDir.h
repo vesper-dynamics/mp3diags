@@ -26,15 +26,15 @@
 #include  <vector>
 #include  <string>
 
-#include  <QDirModel>
+#include  <QFileSystemModel>
 
 class QTreeView;
 
-class CheckedDirModel : public QDirModel
+class CheckedDirModel : public QFileSystemModel
 {
     /*override*/ int columnCount(const QModelIndex&) const { return 1; }
 
-    /*override*/ Qt::ItemFlags flags(const QModelIndex& ndx) const { return QDirModel::flags(ndx) | (m_bUserCheckable ? Qt::ItemIsUserCheckable | Qt::ItemIsTristate : Qt::ItemIsTristate); }
+    /*override*/ Qt::ItemFlags flags(const QModelIndex& ndx) const { return QFileSystemModel::flags(ndx) | (m_bUserCheckable ? Qt::ItemIsUserCheckable | Qt::ItemIsAutoTristate : Qt::ItemIsAutoTristate); }
 
     /*override*/ QVariant data(const QModelIndex& index, int nRole = Qt::DisplayRole) const;
 
@@ -53,7 +53,8 @@ class CheckedDirModel : public QDirModel
 
 public:
     enum { NOT_USER_CHECKABLE, USER_CHECKABLE };
-    CheckedDirModel(QObject* pParent, bool bUserCheckable) : QDirModel(pParent), m_bUserCheckable(bUserCheckable) {}
+    CheckedDirModel(QObject* pParent, bool bUserCheckable) : QFileSystemModel(pParent), m_bUserCheckable(bUserCheckable) { setRootPath(""); }
+    void setSorting(QDir::SortFlags) {}
 
     void setDirs(const std::vector<std::string>& vstrCheckedDirs, const std::vector<std::string>& vstrUncheckedDirs, QTreeView* pTreeView); // besides assigning the vectors, also expands the tree to show them
     std::vector<std::string> getCheckedDirs() const;

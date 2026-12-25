@@ -103,7 +103,7 @@ using namespace std;
 #else
     if (Qt::DisplayRole == nRole)
     {
-        QVariant x (QDirModel::data(index, nRole));
+        QVariant x (QFileSystemModel::data(index, nRole));
         if (!x.isNull())
         {
             QString qs (x.toString());
@@ -134,7 +134,7 @@ using namespace std;
     }*/
 
 #endif
-    return QDirModel::data(index, nRole);
+    return QFileSystemModel::data(index, nRole);
 }
 
 
@@ -223,7 +223,7 @@ bool CheckedDirModel::setData(const QModelIndex& index, const QVariant& value, i
         return true;
     }
 
-    return QDirModel::setData(index, eCheck, nRole);
+    return QFileSystemModel::setData(index, eCheck, nRole);
 }
 
 /*QString CheckedDirModel::getDir(const QModelIndex& index) const

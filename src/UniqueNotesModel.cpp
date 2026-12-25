@@ -122,7 +122,7 @@ UniqueNotesGDelegate::UniqueNotesGDelegate(CommonData* pCommonData) : MultiLineT
 {
     pPainter->save();
 
-    QStyleOptionViewItemV2 myOption (option);
+    QStyleOptionViewItem myOption (option);
 
     const Note* pNote (m_pCommonData->getUniqueNotes().getFlt(index.row()));
 

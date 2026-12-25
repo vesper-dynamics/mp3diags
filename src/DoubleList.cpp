@@ -118,7 +118,7 @@ void AvailableModel::emitLayoutChanged()
     configureGradient(grad, bckgCol, dGradStart, dGradEnd);
     pPainter->fillRect(option.rect, grad);
 
-    QStyleOptionViewItemV2 myOption (option);
+    QStyleOptionViewItem myOption (option);
     myOption.displayAlignment = m_listPainter.getAlignment(index.column());
     myOption.palette.setColor(QPalette::Text, penCol);
     QItemDelegate::paint(pPainter, myOption, index);
@@ -254,7 +254,7 @@ void SelectedModel::emitLayoutChanged()
 
     /*
     // first approach; works, but it's more complicated
-    QStyleOptionViewItemV2 myOption (option);
+    QStyleOptionViewItem myOption (option);
     if (0 == index.column())
     {
         myOption.displayAlignment |= Qt::AlignHCenter;
@@ -279,7 +279,7 @@ void SelectedModel::emitLayoutChanged()
     configureGradient(grad, bckgCol, dGradStart, dGradEnd);
     pPainter->fillRect(option.rect, grad);
 
-    QStyleOptionViewItemV2 myOption (option);
+    QStyleOptionViewItem myOption (option);
     myOption.displayAlignment = m_listPainter.getAlignment(index.column());
     myOption.palette.setColor(QPalette::Text, penCol);
     QItemDelegate::paint(pPainter, myOption, index);

@@ -85,7 +85,7 @@ FilesModel::FilesModel(CommonData* pCommonData) : QAbstractTableModel(pCommonDat
 
         //QFontMetrics fm (QApplication::fontMetrics());
         QFontMetrics fm (m_pCommonData->m_pFilesG->fontMetrics()); // !!! no need to use "QApplication::fontMetrics()"
-        int nWidth (fm.width(s));
+        int nWidth (fm.horizontalAdvance(s));
 
         if (nWidth + 10 < m_pCommonData->m_pFilesG->horizontalHeader()->sectionSize(0)) // ttt2 "10" is hard-coded
         {
@@ -134,7 +134,7 @@ FilesModel::FilesModel(CommonData* pCommonData) : QAbstractTableModel(pCommonDat
             int n (d);
             QString s (n, QChar('9'));
             //QSize size (fm.boundingRect(r, Qt::AlignTop | Qt::TextWordWrap, s).size());
-            int nWidth (fm.width(s));
+            int nWidth (fm.horizontalAdvance(s));
             //return QSize(50, CELL_HEIGHT);
             return QSize(nWidth + 10, CELL_HEIGHT); //tttx perhaps use data cell height of 17 (fontMetrics().height()) (so header cell height is 18 ("+1" to account for the grid) //ttt2 hard-coded "10"*/
             getNumVertHdrSize ...
@@ -616,7 +616,7 @@ int getHeaderDrawOffset() { return s_nCut; }
 //f1();
     pPainter->save();
 
-    QStyleOptionViewItemV2 myOption (option);
+    QStyleOptionViewItem myOption (option);
 
     /*//myOption.palette.setColor(QPalette::Base, pal.color(QPalette::Disabled, QPalette::Window)); // !!! the palette doesn't matter; fillRect() should be called
     QColor col;

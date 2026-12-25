@@ -60,7 +60,7 @@ LogModel::LogModel(CommonData* pCommonData, QTableView* pLogG) : QAbstractTableM
 
         //QFontMetrics fm (QApplication::fontMetrics());
         QFontMetrics fm (m_pLogG->fontMetrics()); // !!! no need to use "QApplication::fontMetrics()"
-        int nWidth (fm.width(s));
+        int nWidth (fm.horizontalAdvance(s));
 
         if (nWidth + 10 < m_pLogG->horizontalHeader()->sectionSize(0)) // ttt2 "10" is hard-coded
         {
@@ -92,7 +92,7 @@ LogModel::LogModel(CommonData* pCommonData, QTableView* pLogG) : QAbstractTableM
             int n (d);
             QString s (n, QChar('9'));
             //QSize size (fm.boundingRect(r, Qt::AlignTop | Qt::TextWordWrap, s).size());
-            int nWidth (fm.width(s));
+            int nWidth (fm.horizontalAdvance(s));
 
             return QSize(nWidth + 10, CELL_HEIGHT); //ttt2 replace CELL_HEIGHT; ttt2 "10" hard-coded*/
             getNumVertHdrSize ...

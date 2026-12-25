@@ -154,7 +154,7 @@ void logTransformation(const string& strLogFile, const char* szActionName, const
         QString qstrArg (qstrCommand.right(qstrCommand.size() - k).trimmed());
         //qDebug("prg <%s>  arg <%s>", qstrProg.toUtf8().constData(), qstrArg.toUtf8().constData());
 
-        lArgs = qstrArg.split(" ", QString::SkipEmptyParts); // ttt2 perhaps accomodate params that contain spaces, but mp3gain doesn't seem to need them;
+        lArgs = qstrArg.split(" ", Qt::SkipEmptyParts); // ttt2 perhaps accomodate params that contain spaces, but mp3gain doesn't seem to need them;
         //QString qstrName (l.front());
         //l.removeFirst();
     }

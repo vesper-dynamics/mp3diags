@@ -202,7 +202,7 @@ long long CB_LIB_CALL FileSearcher::getSize() const
 long long CB_LIB_CALL FileSearcher::getChangeTime() const
 {
     CB_CHECK (*this, InvalidOperation/*"getChangeTime() may only be called on an open searcher"*/);
-    return m_pImpl->m_vFileInfos[m_pImpl->m_nCrtEntry].lastModified().toTime_t(); //ttt3 32bit
+    return m_pImpl->m_vFileInfos[m_pImpl->m_nCrtEntry].lastModified().toSecsSinceEpoch();
 }
 
 /*int CB_LIB_CALL FileSearcher::getAttribs() const
@@ -222,7 +222,7 @@ void CB_LIB_CALL getFileInfo(const string& strFileName, long long & nChangeTime,
         //throw CannotGetData(strFileName, getOsError(), LI);
     }
 
-    nChangeTime = fi.lastModified().toTime_t(); //ttt3 32bit
+    nChangeTime = fi.lastModified().toSecsSinceEpoch();
     nSize = fi.size();
 }
 

@@ -180,7 +180,7 @@ QString ThreadRunnerDlgImpl::truncateLarge(const QString& s, int nKeepFirst /* =
     QFontMetrics fontMetrics (m_pCurrentL->font());
     const int MARGIN (8); // normally this should be 0 but in other cases Qt missed a few pixels when estimating how much space it needed, so it seems better to lose some pixels // ttt2 2009.04.30 - actually this is probably related to spacing; if this is true, the hard-coded value should be replaced by some query to QApplication::style()->pixelMetric()
 
-    if (fontMetrics.width(s) < m_pCurrentL->width() - MARGIN)
+    if (fontMetrics.horizontalAdvance(s) < m_pCurrentL->width() - MARGIN)
     {
         return s;
     }
@@ -195,7 +195,7 @@ QString ThreadRunnerDlgImpl::truncateLarge(const QString& s, int nKeepFirst /* =
             res.insert (nKeepFirst, "... ");
             nKeepFirst += 4; // size of "... "
             nSize -= nKeepFirst;
-            while (nSize > 0 && fontMetrics.width(res) >= m_pCurrentL->width() - MARGIN)
+            while (nSize > 0 && fontMetrics.horizontalAdvance(res) >= m_pCurrentL->width() - MARGIN)
             {
                 res.remove(nKeepFirst, 1);
                 --nSize;
@@ -205,7 +205,7 @@ QString ThreadRunnerDlgImpl::truncateLarge(const QString& s, int nKeepFirst /* =
 
     case TRUNCATE_END:
         {
-            while (nSize > 0 && fontMetrics.width(res + " ...") >= m_pCurrentL->width() - MARGIN)
+            while (nSize > 0 && fontMetrics.horizontalAdvance(res + " ...") >= m_pCurrentL->width() - MARGIN)
             {
                 res.truncate(nSize);
                 --nSize;
@@ -246,9 +246,7 @@ static QString getTimeFmt(int n) // n in seconds
 {
     int h (n / 3600); n -= h*3600;
     int m (n / 60); n -= m*60;
-    QString q;
-    q.sprintf("%d:%02d:%02d", h, m, n);
-    return q;
+    return QString::asprintf("%d:%02d:%02d", h, m, n);
 }
 
 

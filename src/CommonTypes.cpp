@@ -185,8 +185,7 @@ const char* ImageInfo::getImageType() const
 
 QString ImageInfo::getTextDescr(const QString& qstrSep /* = "\n"*/) const
 {
-    QString s;
-    s.sprintf("%dx%d", getWidth(), getHeight());
+    QString s = QString::asprintf("%dx%d", getWidth(), getHeight());
     s += qstrSep + TagReader::tr(getImageType());
     return s;
 }
@@ -390,7 +389,7 @@ QString getCaseConv(const QString& s, TextCaseOptions eCase)
 
     case TC_TITLE:
         {
-            QStringList l (s.split(" ", QString::SkipEmptyParts));
+            QStringList l (s.split(" ", Qt::SkipEmptyParts));
             int n (l.size());
             if (n > 0)
             {
@@ -409,7 +408,7 @@ QString getCaseConv(const QString& s, TextCaseOptions eCase)
 
     case TC_SENTENCE:
         {
-            QStringList l (s.split(" ", QString::SkipEmptyParts));
+            QStringList l (s.split(" ", Qt::SkipEmptyParts));
             int n (l.size());
             if (n > 0)
             {

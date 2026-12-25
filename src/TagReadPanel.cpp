@@ -175,7 +175,7 @@ TagReadPanel::TagReadPanel(QWidget* pParent, TagReader* pTagReader) : QFrame(pPa
                 double d (pTagReader->getRating());
                 if (d >= 0)
                 {
-                    pItem->setText(QString().sprintf("%1.1f", d));
+                    pItem->setText(QString::asprintf("%1.1f", d));
                 }
             }
         }
@@ -233,7 +233,7 @@ TagReadPanel::TagReadPanel(QWidget* pParent, TagReader* pTagReader) : QFrame(pPa
         QTextEdit* pOtherInfoM (new QTextEdit(this));
         pOtherInfoM->setPlainText(convStr(pTagReader->getOtherInfo()));
         //pOtherInfoM->setTabStopWidth(fontMetrics().width("aBcDeF"));
-        pOtherInfoM->setTabStopWidth(fontMetrics().width("F"));
+        pOtherInfoM->setTabStopDistance(fontMetrics().horizontalAdvance("F"));
 
         //pOtherInfoM->setEnabled(false);
         QPalette grayPalette (pOtherInfoM->palette());

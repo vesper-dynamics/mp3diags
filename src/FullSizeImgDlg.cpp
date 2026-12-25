@@ -27,7 +27,6 @@
 #include  <QClipboard>
 #include  <QApplication>
 #include  <QMimeData>
-#include  <QDesktopWidget>
 #include  <QScreen>
 
 #include  "FullSizeImgDlg.h"
@@ -43,8 +42,9 @@ FullSizeImgDlg::FullSizeImgDlg(QWidget* pParent, const ImageInfo& imageInfo) : Q
     //dlg.setLayout(pGridLayout);
     QLabel* p (new QLabel(this));
     const QImage& image = imageInfo.getImage();
-    int screen = QApplication::desktop()->screenNumber(pParent); //ttt1: Test on multiscreen
-    const QRect& qScreenRect = QGuiApplication::screens()[screen]->availableGeometry();
+    QScreen* pScreen = pParent ? pParent->screen() : QGuiApplication::primaryScreen();
+    if (!pScreen) { pScreen = QGuiApplication::primaryScreen(); }
+    const QRect qScreenRect = pScreen ? pScreen->availableGeometry() : QRect(0, 0, 1280, 720);
     //const QRect& qRect2 = QGuiApplication::screens()[0]->geometry();
     const int maxWidth (qScreenRect.width() * 9 / 10);
     const int maxHeight (qScreenRect.height() * 9 / 10);
@@ -57,8 +57,7 @@ FullSizeImgDlg::FullSizeImgDlg(QWidget* pParent, const ImageInfo& imageInfo) : Q
     pLayout->addWidget(p, 0, Qt::AlignHCenter);
 
 
-    QString s;
-    s.sprintf("%dx%d / %dkB\n", imageInfo.getWidth(), imageInfo.getHeight(), imageInfo.getSize()/1024);
+    QString s = QString::asprintf("%dx%d / %dkB\n", imageInfo.getWidth(), imageInfo.getHeight(), imageInfo.getSize()/1024);
     s += TagReader::tr(imageInfo.getImageType());
 
     p = new QLabel(s, this);

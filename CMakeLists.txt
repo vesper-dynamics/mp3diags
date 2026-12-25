@@ -71,8 +71,7 @@ endif()
 
 
 # https://doc.qt.io/qt-6/cmake-qt5-and-qt6-compatibility.html
-find_package(Qt5 REQUIRED COMPONENTS Widgets Xml Network)
-find_package(Qt5LinguistTools QUIET)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Xml Network LinguistTools Core5Compat)
 find_package(ZLIB REQUIRED)
 
 find_package(Boost REQUIRED CONFIG COMPONENTS program_options serialization)
@@ -234,7 +233,7 @@ set(PROJECT_RESOURCE_FILES
         src/Mp3Diags.qrc
 )
 
-qt5_add_resources(PROJECT_RESOURCES ${PROJECT_RESOURCE_FILES})
+qt_add_resources(PROJECT_RESOURCES ${PROJECT_RESOURCE_FILES})
 
 if(WIN32)
 #        set(qm_output_location "translations_qm")
@@ -248,9 +247,7 @@ set_source_files_properties(${TS_FILES} PROPERTIES OUTPUT_LOCATION "${qm_output_
 #qt5_create_translation(QM_FILES ${CMAKE_SOURCE_DIR} ${TS_FILES}) # !!! We don't want qt5_create_translation, which has a tendency to delete the .ts files due
 # to them "being generated from sources". Instead, we update them manually as needed, via lupdate-qt5 and treat them here as sources
 #qt5_add_translation(QM_FILES ${CMAKE_SOURCE_DIR} ${TS_FILES})
-if(Qt5LinguistTools_FOUND)
-    qt5_add_translation(QM_FILES ${TS_FILES})
-endif()
+qt_add_translation(QM_FILES ${TS_FILES})
 
 add_executable(${project_name}
     ${PROJECT_SOURCE_FILES}
@@ -260,9 +257,10 @@ add_executable(${project_name}
 )
 
 target_link_libraries(${project_name} PRIVATE
-    Qt5::Widgets
-    Qt5::Xml
-    Qt5::Network
+    Qt6::Widgets
+    Qt6::Xml
+    Qt6::Network
+    Qt6::Core5Compat
     ZLIB::ZLIB
     Boost::program_options
     Boost::serialization)

@@ -224,7 +224,7 @@ StreamsGDelegate::StreamsGDelegate(CommonData* pCommonData) : MultiLineTvDelegat
 {
     pPainter->save();
 
-    QStyleOptionViewItemV2 myOption (option);
+    QStyleOptionViewItem myOption (option);
 
     if (0 == index.column() || 1 == index.column() || 2 == index.column())
     {
