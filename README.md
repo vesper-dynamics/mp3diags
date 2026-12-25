@@ -31,10 +31,21 @@ sudo pacman -S cmake ninja qt6-base qt6-tools qt6-5compat boost zlib
 
 ### Compile and run
 
+With [`just`](https://github.com/casey/just):
+
 ```sh
-cmake -S . -B build/qt6 -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build/qt6
-./build/qt6/MP3Diags-unstable
+just build
+just test
+just run
+```
+
+Or directly with CMake + Ninja:
+
+```sh
+cmake -S . -B build/release -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build/release
+ctest --test-dir build/release --output-on-failure
+./build/release/MP3Diags-unstable
 ```
 
 ## License
