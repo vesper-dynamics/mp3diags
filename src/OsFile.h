@@ -37,7 +37,7 @@ class FileSearcher
     CB_LIB_CALL FileSearcher(const FileSearcher&);
     FileSearcher& CB_LIB_CALL operator=(const FileSearcher&);
 
-    std::auto_ptr<FileSearcherImpl> m_pImpl;
+    std::unique_ptr<FileSearcherImpl> m_pImpl;
     bool CB_LIB_CALL goToNextValidEntry(); // skips "." and "..", as well as any invalid item (usually file that has been removed after entryInfoList() got called)
     std::string m_strDir;
 public:

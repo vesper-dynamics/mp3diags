@@ -322,7 +322,7 @@ bool Mp3Transformer::transform()
             l.push_back(toNativeSeparators(convStr(strOrigName)));
             l.push_back("");
             //emit stepChanged(l);
-            auto_ptr<const Mp3Handler> pNewHndl (pOrigHndl);
+            unique_ptr<const Mp3Handler> pNewHndl (pOrigHndl);
 
             //TRACER1A("transf ", 3);
 

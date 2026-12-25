@@ -25,7 +25,7 @@
 #   The executable and the .qm files (used for translation) are in the build folder
 
 
-cmake_minimum_required(VERSION 3.12) # What 3.12 does is make cmake figure out a package's location based on an
+cmake_minimum_required(VERSION 3.16)
 # environment variable's name and a "_ROOT" suffix, e.g. Boost_ROOT. See https://cmake.org/cmake/help/latest/policy/CMP0074.html
 # and see what happens when building on Windows with a smaller min version, like 3.5
 
@@ -43,9 +43,9 @@ set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
-#set(CMAKE_CXX_STANDARD 17) # We don't really use anything from 17, and MSVC doesn't compile with it due to removal of auto_ptr and stream changes
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
 # WIN32 is used for both 32 and 64 bits - https://cmake.org/cmake/help/latest/variable/WIN32.html
 if(WIN32)
@@ -75,9 +75,7 @@ find_package(Qt5 REQUIRED COMPONENTS Widgets Xml Network)
 find_package(Qt5LinguistTools QUIET)
 find_package(ZLIB REQUIRED)
 
-find_package(Boost REQUIRED COMPONENTS program_options serialization)
-include_directories(${Boost_INCLUDE_DIRS})  # These are not needed on Linux # ttt1 maybe do the same for zlib (on Linux, GCC seems to have some sort of built-in zlib: "--with-system-zlib")
-link_directories(${Boost_LIBRARY_DIRS})
+find_package(Boost REQUIRED CONFIG COMPONENTS program_options serialization)
 
 
 file(GLOB TS_FILES "src/translations/*.ts")
@@ -266,7 +264,8 @@ target_link_libraries(${project_name} PRIVATE
     Qt5::Xml
     Qt5::Network
     ZLIB::ZLIB
-    ${Boost_LIBRARIES})
+    Boost::program_options
+    Boost::serialization)
 
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

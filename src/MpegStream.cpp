@@ -49,7 +49,7 @@ MpegFrame getMpegFrame(istream& in)
 MpegStreamBase::MpegStreamBase(int nIndex, NoteColl& notes, istream& in) : DataStream(nIndex)
 {
     m_pRst = new StreamStateRestorer(in);
-    auto_ptr<StreamStateRestorer> pRst (m_pRst);
+    unique_ptr<StreamStateRestorer> pRst (m_pRst);
     m_pos = in.tellg();
     m_firstFrame = MpegFrame(notes, in);
 

@@ -2171,7 +2171,7 @@ void MainFormDlgImpl::on_m_pReloadB_clicked()
 
 void MainFormDlgImpl::reload(bool bSelOnly, bool bForce)
 {
-    auto_ptr<FileEnumerator> ptr;
+    unique_ptr<FileEnumerator> ptr;
     FileEnumerator* pEnum;
     const deque<const Mp3Handler*>* pvpExisting;
     bool bNoteFlt (m_pCommonData->m_filter.isNoteEnabled());
