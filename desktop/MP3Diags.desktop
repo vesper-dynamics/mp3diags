@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Icon=MP3Diags
-Exec=MP3Diags
+Exec=mp3diags
 #DocPath=
 Comment=MP3 Diags - diagnosis and repair tool
 Comment[fr]= MP3 Diags - outil de diagnostic et de réparation
